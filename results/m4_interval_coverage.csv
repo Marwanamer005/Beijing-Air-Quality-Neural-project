@@ -1,0 +1,15 @@
+group,windows,inside (%),above (%),below (%),mean width (µg/m³)
+all test windows,46223,72.3,17.3,10.5,86.0
+actual > 150.4 µg/m³ (high hours),10265,61.3,38.2,0.5,170.9
+target month 2016-09,5938,77.5,13.8,8.7,57.6
+target month 2016-10,8238,79.2,14.2,6.7,81.4
+target month 2016-11,8165,73.6,17.1,9.2,92.2
+target month 2016-12,8303,65.2,24.7,10.1,106.1
+target month 2017-01,8010,68.6,19.1,12.4,96.6
+target month 2017-02,7569,71.0,13.4,15.6,73.3
+predicted band Good,5720,81.9,11.5,6.5,13.5
+predicted band Moderate,10736,75.7,13.8,10.4,32.2
+predicted band Sensitive groups,5038,68.0,20.7,11.3,53.9
+predicted band Unhealthy,16425,65.8,21.9,12.3,92.0
+predicted band Very unhealthy,6425,80.3,11.2,8.5,209.3
+predicted band Hazardous,1879,64.0,25.0,11.1,226.3

@@ -1,0 +1,5 @@
+,calls,median (ms),95th pct (ms)
+"one sample, end to end",100,135.92,321.06
+  of which preprocessing,100,36.77,53.65
+  of which network,100,69.76,84.96
+per sample in a batch of 256,10,38.61,45.37

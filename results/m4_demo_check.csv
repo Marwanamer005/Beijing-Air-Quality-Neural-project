@@ -1,0 +1,8 @@
+check,passed,detail
+app/demo_app.py exists and compiles,True,3.7 KB
+predict(sample) equals the notebook value (diff < 0.01),True,predict.py 20.54 vs notebook 20.54 µg/m³
+result has band and 80 % interval,True,"Moderate, [7.57, 39.79]"
+app runs on the sample window without an exception,True,Forecast PM2.5: 20.5 µg/m³; 80 % interval: 7.6 to 39.8
+number shown by the app = predict.py (rounded to 0.1),True,app 20.5 vs predict.py 20.54
+app switches to upload mode without an exception,True,no file uploaded yet
+command line: exit code 0 and a forecast printed,True,"Station Aotizhongxin: PM2.5 at 2016-10-22 11:00:00 = 20.54 ug/m3 (Moderate), 80 % interval [7.5"

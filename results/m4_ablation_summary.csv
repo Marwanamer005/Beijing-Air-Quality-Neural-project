@@ -1,0 +1,8 @@
+study,variant,val_MAE,val_RMSE,val_R2,params,diff_vs_ref,verdict
+dropout,0,23.409,36.74,0.625,19265,-0.165,no clear difference
+reference,0.2,23.574,37.053,0.618,19265,0.0,reference
+dropout,0.4,23.851,37.523,0.609,19265,0.277,no clear difference
+LSTM vs GRU,LSTM 54,23.527,36.763,0.624,19279,-0.047,no clear difference
+loss function,Huber,23.069,35.792,0.644,19265,-0.505,no clear difference
+loss function,weighted MSE,23.073,35.405,0.651,19265,-0.502,no clear difference
+batch normalization,with BN,23.777,37.522,0.609,19521,0.203,no clear difference

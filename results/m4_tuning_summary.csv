@@ -1,0 +1,11 @@
+study,variant,val_MAE,val_RMSE,val_R2,best_epoch,time_s,params,diff_vs_ref,verdict
+learning rate,0.0001,23.335,36.519,0.629,9,270.7,19265,-0.239,no clear difference
+learning rate,0.0003,23.473,36.833,0.623,3,171.8,19265,-0.102,no clear difference
+reference,0.001,23.574,37.053,0.618,1,105.0,19265,0.0,reference
+learning rate,0.003,23.778,37.605,0.607,1,193.2,19265,0.204,no clear difference
+batch size,128,24.005,38.222,0.594,1,148.4,19265,0.431,no clear difference
+batch size,512,23.547,36.897,0.621,1,110.7,19265,-0.027,no clear difference
+optimizer,SGD,23.216,36.231,0.635,29,539.1,19265,-0.359,no clear difference
+optimizer,SGD + momentum,22.835,35.678,0.646,9,257.5,19265,-0.739,no clear difference
+units,32,23.174,36.457,0.63,3,113.8,6561,-0.4,no clear difference
+units,128,23.822,37.811,0.602,1,236.7,63105,0.248,no clear difference

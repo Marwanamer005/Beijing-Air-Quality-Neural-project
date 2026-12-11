@@ -1,0 +1,14 @@
+case,result,message
+23 rows,InputError,"need exactly 24 hourly rows, got 23"
+25 rows,InputError,"need exactly 24 hourly rows, got 25"
+"an hour is missing (24 rows, not consecutive)",InputError,"rows must be 24 consecutive hours, one row per hour, no gaps and no duplicates"
+duplicate hour,InputError,"rows must be 24 consecutive hours, one row per hour, no gaps and no duplicates"
+two stations,InputError,"rows must come from exactly one station, found ['Aotizhongxin', 'Changping']"
+unknown station,InputError,"unknown station 'Atlantis', known: ['Aotizhongxin', 'Changping', 'Dingling', 'Dongsi'"
+column PM10 missing,InputError,missing columns: ['PM10']
+text in a number column,InputError,column TEMP has a value that is not a number
+unknown wind direction,InputError,"unknown wind direction ['XYZ'], expected one of ['N', 'NNE', 'NE', 'ENE', 'E', 'ESE',"
+invalid date (month 13),InputError,year/month/day/hour do not make valid timestamps: cannot assemble the datetimes: inva
+PM2.5 missing at the first hour (edge gap),InputError,values are still missing after cleaning (gaps too long or at the edge of the window);
+PM2.5 missing for all 24 hours (long gap),InputError,values are still missing after cleaning (gaps too long or at the edge of the window);
+"input is a number, not a table",InputError,input must be a CSV path or a pandas DataFrame

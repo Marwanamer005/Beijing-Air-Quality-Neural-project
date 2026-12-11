@@ -1,0 +1,301 @@
+window,station,status,max_diff_X,diff_pred
+338,Aotizhongxin,gap filled inside the window,0.0,0.0026340484619140625
+901,Aotizhongxin,gap filled inside the window,0.0,0.00067138671875
+998,Aotizhongxin,gap filled inside the window,0.0,0.0042266845703125
+1046,Aotizhongxin,gap filled inside the window,0.0,0.0048313140869140625
+1053,Aotizhongxin,no gap filling,0.0,0.0005321502685546875
+1419,Aotizhongxin,gap filled inside the window,0.0,0.0037689208984375
+1598,Aotizhongxin,refused (gap at the window edge),,
+1715,Aotizhongxin,no gap filling,0.0,0.002506256103515625
+1921,Aotizhongxin,refused (gap at the window edge),,
+2014,Aotizhongxin,no gap filling,0.0,0.0037078857421875
+2686,Aotizhongxin,no gap filling,0.0,0.000152587890625
+2932,Aotizhongxin,gap filled inside the window,0.0,0.0013580322265625
+3001,Aotizhongxin,gap filled inside the window,0.0,0.002597808837890625
+3122,Aotizhongxin,no gap filling,0.0,0.00235748291015625
+3511,Aotizhongxin,no gap filling,0.0,0.0020751953125
+3647,Aotizhongxin,no gap filling,0.0,0.00308990478515625
+3656,Aotizhongxin,no gap filling,0.0,0.002574920654296875
+3822,Aotizhongxin,refused (gap at the window edge),,
+3898,Aotizhongxin,no gap filling,0.0,0.002506256103515625
+3947,Aotizhongxin,no gap filling,0.0,0.0035305023193359375
+4042,Changping,no gap filling,0.0,0.000484466552734375
+4098,Changping,gap filled inside the window,0.0,0.0034580230712890625
+4150,Changping,no gap filling,0.0,0.0036373138427734375
+4171,Changping,no gap filling,0.0,0.0041980743408203125
+4234,Changping,gap filled inside the window,0.0,0.000244140625
+4325,Changping,no gap filling,0.0,0.0024046897888183594
+4371,Changping,no gap filling,0.0,0.00083160400390625
+4447,Changping,no gap filling,0.0,0.0017547607421875
+4473,Changping,no gap filling,0.0,0.002685546875
+4775,Changping,no gap filling,0.0,0.00179290771484375
+4892,Changping,no gap filling,0.0,0.0034332275390625
+5273,Changping,no gap filling,0.0,0.002559661865234375
+5442,Changping,no gap filling,0.0,0.000732421875
+5819,Changping,no gap filling,0.0,0.0032958984375
+5885,Changping,no gap filling,0.0,0.0011920928955078125
+5886,Changping,no gap filling,0.0,0.0009975433349609375
+5975,Changping,no gap filling,0.0,0.0001983642578125
+6431,Changping,gap filled inside the window,0.0,0.0025234222412109375
+6436,Changping,gap filled inside the window,0.0,0.004241943359375
+6473,Changping,no gap filling,0.0,0.00042724609375
+6673,Changping,no gap filling,0.0,0.0018157958984375
+6998,Changping,gap filled inside the window,0.0,0.00218963623046875
+7022,Changping,gap filled inside the window,0.0,0.001514434814453125
+7094,Changping,refused (gap at the window edge),,
+7392,Changping,gap filled inside the window,0.0,0.0032958984375
+7434,Changping,no gap filling,0.0,0.003314971923828125
+7440,Changping,no gap filling,0.0,0.0003147125244140625
+7594,Changping,no gap filling,0.0,0.0040225982666015625
+7664,Changping,no gap filling,0.0,0.002227783203125
+7695,Changping,no gap filling,0.0,0.000213623046875
+7878,Changping,no gap filling,0.0,1.239776611328125e-05
+8090,Dingling,no gap filling,0.0,8.58306884765625e-05
+8158,Dingling,gap filled inside the window,0.0,0.000988006591796875
+8286,Dingling,gap filled inside the window,0.0,0.001293182373046875
+8387,Dingling,gap filled inside the window,0.0,0.0047054290771484375
+8691,Dingling,no gap filling,0.0,0.003997802734375
+8714,Dingling,gap filled inside the window,0.0,0.0013275146484375
+8948,Dingling,no gap filling,0.0,0.0017833709716796875
+9200,Dingling,refused (gap at the window edge),,
+9253,Dingling,gap filled inside the window,0.0,0.00249481201171875
+9338,Dingling,refused (gap at the window edge),,
+9884,Dingling,no gap filling,0.0,0.0048122406005859375
+10438,Dingling,no gap filling,0.0,0.00262451171875
+10442,Dingling,no gap filling,0.0,0.00478363037109375
+10777,Dingling,gap filled inside the window,0.0,0.0022945404052734375
+11009,Dingling,gap filled inside the window,0.0,0.0033416748046875
+11024,Dingling,no gap filling,0.0,0.0018448829650878906
+11302,Dingling,no gap filling,0.0,0.000766754150390625
+12047,Dongsi,no gap filling,0.0,0.0022430419921875
+12156,Dongsi,gap filled inside the window,0.0,0.00212860107421875
+12264,Dongsi,refused (gap at the window edge),,
+12338,Dongsi,no gap filling,0.0,0.0025787353515625
+12560,Dongsi,no gap filling,0.0,0.004547119140625
+12720,Dongsi,no gap filling,0.0,0.00290679931640625
+12739,Dongsi,no gap filling,0.0,0.00446319580078125
+12745,Dongsi,no gap filling,0.0,0.00234222412109375
+12757,Dongsi,no gap filling,0.0,0.001750946044921875
+12964,Dongsi,gap filled inside the window,0.0,0.003204345703125
+13152,Dongsi,no gap filling,0.0,0.00048828125
+13268,Dongsi,no gap filling,0.0,0.004063606262207031
+13527,Dongsi,gap filled inside the window,0.0,1.52587890625e-05
+13615,Dongsi,gap filled inside the window,0.0,0.0039825439453125
+13855,Dongsi,gap filled inside the window,0.0,0.0020599365234375
+13903,Dongsi,no gap filling,0.0,0.0047454833984375
+13999,Dongsi,no gap filling,0.0,0.0035247802734375
+14119,Dongsi,gap filled inside the window,0.0,0.001556396484375
+14248,Dongsi,no gap filling,0.0,0.00146484375
+14372,Dongsi,no gap filling,0.0,0.00189208984375
+14804,Dongsi,no gap filling,0.0,0.003612518310546875
+14984,Dongsi,gap filled inside the window,0.0,0.0034847259521484375
+15189,Dongsi,gap filled inside the window,0.0,5.7220458984375e-05
+15232,Dongsi,no gap filling,0.0,0.000782012939453125
+15324,Dongsi,gap filled inside the window,0.0,0.004547119140625
+15408,Dongsi,no gap filling,0.0,0.00445556640625
+15632,Guanyuan,no gap filling,0.0,0.001743316650390625
+15800,Guanyuan,no gap filling,0.0,0.003894805908203125
+16006,Guanyuan,no gap filling,0.0,0.00289154052734375
+16022,Guanyuan,refused (gap at the window edge),,
+16296,Guanyuan,no gap filling,0.0,0.0039501190185546875
+16685,Guanyuan,no gap filling,0.0,0.00421905517578125
+16730,Guanyuan,gap filled inside the window,0.0,0.0042572021484375
+16860,Guanyuan,no gap filling,0.0,0.0044023990631103516
+16893,Guanyuan,gap filled inside the window,0.0,4.00543212890625e-05
+17036,Guanyuan,no gap filling,0.0,0.00130462646484375
+17037,Guanyuan,no gap filling,0.0,0.00417327880859375
+17569,Guanyuan,refused (gap at the window edge),,
+17830,Guanyuan,gap filled inside the window,0.0,0.003936767578125
+18490,Guanyuan,refused (gap at the window edge),,
+18729,Guanyuan,no gap filling,0.0,0.0004367828369140625
+18819,Guanyuan,gap filled inside the window,0.0,0.000942230224609375
+18857,Guanyuan,gap filled inside the window,0.0,0.0013427734375
+18894,Guanyuan,gap filled inside the window,0.0,0.0041790008544921875
+19198,Guanyuan,no gap filling,0.0,0.00064849853515625
+19262,Guanyuan,gap filled inside the window,0.0,0.00335693359375
+19317,Guanyuan,gap filled inside the window,0.0,0.00383758544921875
+19887,Gucheng,no gap filling,0.0,0.0013751983642578125
+19945,Gucheng,refused (gap at the window edge),,
+20012,Gucheng,no gap filling,0.0,0.00399017333984375
+20026,Gucheng,no gap filling,0.0,0.0032567977905273438
+20111,Gucheng,no gap filling,0.0,0.00266265869140625
+20116,Gucheng,no gap filling,0.0,0.0034732818603515625
+20156,Gucheng,no gap filling,0.0,0.0020599365234375
+20241,Gucheng,gap filled inside the window,0.0,0.0004673004150390625
+20286,Gucheng,no gap filling,0.0,0.00217437744140625
+20376,Gucheng,gap filled inside the window,0.0,0.004608154296875
+20385,Gucheng,no gap filling,0.0,0.0037994384765625
+20488,Gucheng,no gap filling,0.0,0.0042285919189453125
+20571,Gucheng,gap filled inside the window,0.0,0.0049285888671875
+20626,Gucheng,no gap filling,0.0,0.0046291351318359375
+20648,Gucheng,no gap filling,0.0,0.0047473907470703125
+20692,Gucheng,gap filled inside the window,0.0,0.0034008026123046875
+20700,Gucheng,gap filled inside the window,0.0,0.00023651123046875
+20732,Gucheng,no gap filling,0.0,0.0007901191711425781
+21031,Gucheng,no gap filling,0.0,0.0047454833984375
+21099,Gucheng,no gap filling,0.0,0.00484466552734375
+21127,Gucheng,gap filled inside the window,0.0,0.0005950927734375
+21292,Gucheng,no gap filling,0.0,0.00048828125
+21293,Gucheng,no gap filling,0.0,0.00433349609375
+21378,Gucheng,no gap filling,0.0,0.0032806396484375
+21458,Gucheng,no gap filling,0.0,0.0013427734375
+21580,Gucheng,no gap filling,0.0,0.0023345947265625
+21596,Gucheng,no gap filling,0.0,0.00279998779296875
+21692,Gucheng,gap filled inside the window,0.0,0.003753662109375
+21707,Gucheng,no gap filling,0.0,0.0045318603515625
+21881,Gucheng,no gap filling,0.0,0.00228118896484375
+22281,Gucheng,no gap filling,0.0,0.00160980224609375
+22486,Gucheng,refused (gap at the window edge),,
+22674,Gucheng,no gap filling,0.0,0.0010805130004882812
+22744,Gucheng,no gap filling,0.0,0.004788398742675781
+22810,Gucheng,no gap filling,0.0,0.003326416015625
+22835,Gucheng,no gap filling,0.0,0.00341033935546875
+22852,Gucheng,no gap filling,0.0,0.0040130615234375
+22887,Gucheng,gap filled inside the window,0.0,0.00215911865234375
+22929,Gucheng,no gap filling,0.0,0.001514434814453125
+22988,Gucheng,gap filled inside the window,0.0,0.004241466522216797
+23099,Gucheng,no gap filling,0.0,0.00301361083984375
+23272,Gucheng,refused (gap at the window edge),,
+23277,Gucheng,gap filled inside the window,0.0,0.0024261474609375
+23577,Huairou,gap filled inside the window,0.0,0.00223541259765625
+24064,Huairou,no gap filling,0.0,0.0031347274780273438
+24183,Huairou,gap filled inside the window,0.0,0.00251007080078125
+25058,Huairou,no gap filling,0.0,0.004721641540527344
+25063,Huairou,no gap filling,0.0,0.004689216613769531
+25131,Huairou,gap filled inside the window,0.0,0.0012664794921875
+25189,Huairou,gap filled inside the window,0.0,0.0006866455078125
+25240,Huairou,no gap filling,0.0,0.0045490264892578125
+25487,Huairou,no gap filling,0.0,0.0019683837890625
+25495,Huairou,no gap filling,0.0,0.00243377685546875
+25579,Huairou,no gap filling,0.0,0.00218963623046875
+25668,Huairou,no gap filling,0.0,0.00362396240234375
+25755,Huairou,no gap filling,0.0,0.0032854080200195312
+25968,Huairou,no gap filling,0.0,0.00414276123046875
+26028,Huairou,gap filled inside the window,0.0,0.0021820068359375
+26037,Huairou,gap filled inside the window,0.0,0.00371551513671875
+26184,Huairou,gap filled inside the window,0.0,0.001708984375
+26420,Huairou,gap filled inside the window,0.0,0.0008831024169921875
+26461,Huairou,gap filled inside the window,0.0,0.0025482177734375
+26731,Huairou,no gap filling,0.0,0.000286102294921875
+26838,Huairou,no gap filling,0.0,0.0026292800903320312
+26964,Huairou,no gap filling,0.0,0.00384521484375
+27139,Huairou,gap filled inside the window,0.0,0.0046520233154296875
+27296,Nongzhanguan,no gap filling,0.0,0.000141143798828125
+27766,Nongzhanguan,no gap filling,0.0,0.00262451171875
+28001,Nongzhanguan,gap filled inside the window,0.0,0.00212860107421875
+28290,Nongzhanguan,no gap filling,0.0,0.004749298095703125
+28958,Nongzhanguan,no gap filling,0.0,0.000347137451171875
+28974,Nongzhanguan,no gap filling,0.0,0.0001888275146484375
+29027,Nongzhanguan,no gap filling,0.0,0.004669189453125
+29033,Nongzhanguan,no gap filling,0.0,0.00321197509765625
+29065,Nongzhanguan,no gap filling,0.0,0.004608154296875
+29230,Nongzhanguan,no gap filling,0.0,0.002197265625
+29305,Nongzhanguan,no gap filling,0.0,0.001338958740234375
+29584,Nongzhanguan,no gap filling,0.0,0.0021820068359375
+30001,Nongzhanguan,gap filled inside the window,0.0,0.00272369384765625
+30061,Nongzhanguan,gap filled inside the window,0.0,0.0010128021240234375
+30133,Nongzhanguan,gap filled inside the window,0.0,0.00457763671875
+30500,Nongzhanguan,no gap filling,0.0,0.0049285888671875
+30505,Nongzhanguan,no gap filling,0.0,0.0009307861328125
+30603,Nongzhanguan,gap filled inside the window,0.0,0.003276824951171875
+30614,Nongzhanguan,gap filled inside the window,0.0,0.004658699035644531
+30617,Nongzhanguan,gap filled inside the window,0.0,0.004973411560058594
+30776,Nongzhanguan,no gap filling,0.0,0.0036468505859375
+30813,Nongzhanguan,gap filled inside the window,0.0,0.0019359588623046875
+31009,Nongzhanguan,gap filled inside the window,0.0,0.0008220672607421875
+31165,Shunyi,gap filled inside the window,0.0,0.0035552978515625
+31296,Shunyi,gap filled inside the window,0.0,0.00145721435546875
+31408,Shunyi,gap filled inside the window,0.0,0.00229644775390625
+31409,Shunyi,refused (gap at the window edge),,
+31528,Shunyi,gap filled inside the window,0.0,0.004673004150390625
+31576,Shunyi,gap filled inside the window,0.0,0.00434112548828125
+32030,Shunyi,no gap filling,0.0,0.001678466796875
+32105,Shunyi,gap filled inside the window,0.0,0.004963397979736328
+32119,Shunyi,gap filled inside the window,0.0,0.0010480880737304688
+32200,Shunyi,gap filled inside the window,0.0,0.00152587890625
+32218,Shunyi,gap filled inside the window,0.0,0.0013885498046875
+32275,Shunyi,gap filled inside the window,0.0,0.00333404541015625
+32460,Shunyi,refused (gap at the window edge),,
+32488,Shunyi,no gap filling,0.0,0.0019683837890625
+32959,Shunyi,gap filled inside the window,0.0,0.003749847412109375
+33056,Shunyi,refused (gap at the window edge),,
+33073,Shunyi,gap filled inside the window,0.0,0.0011749267578125
+33209,Shunyi,gap filled inside the window,0.0,0.0010223388671875
+33298,Shunyi,gap filled inside the window,0.0,0.002044677734375
+33301,Shunyi,gap filled inside the window,0.0,0.0031280517578125
+33797,Shunyi,gap filled inside the window,0.0,0.0023193359375
+33999,Shunyi,no gap filling,0.0,0.0011444091796875
+34181,Shunyi,gap filled inside the window,0.0,0.004940032958984375
+34247,Shunyi,gap filled inside the window,0.0,0.001926422119140625
+34845,Tiantan,no gap filling,0.0,0.0018310546875
+34935,Tiantan,no gap filling,0.0,0.00269317626953125
+34964,Tiantan,no gap filling,0.0,0.0016918182373046875
+34973,Tiantan,no gap filling,0.0,0.001308441162109375
+35010,Tiantan,no gap filling,0.0,0.00186920166015625
+35228,Tiantan,no gap filling,0.0,0.0005950927734375
+35253,Tiantan,no gap filling,0.0,0.00030517578125
+35330,Tiantan,no gap filling,0.0,0.000732421875
+35543,Tiantan,no gap filling,0.0,0.0028772354125976562
+35565,Tiantan,gap filled inside the window,0.0,0.0036144256591796875
+35784,Tiantan,no gap filling,0.0,0.002410888671875
+35911,Tiantan,gap filled inside the window,0.0,2.288818359375e-05
+35920,Tiantan,no gap filling,0.0,0.001953125
+35926,Tiantan,no gap filling,0.0,0.00174713134765625
+35940,Tiantan,gap filled inside the window,0.0,0.00125885009765625
+36111,Tiantan,no gap filling,0.0,0.0026788711547851562
+36124,Tiantan,no gap filling,0.0,0.00408935546875
+36163,Tiantan,no gap filling,0.0,0.00390625
+36221,Tiantan,no gap filling,0.0,0.0049591064453125
+36332,Tiantan,no gap filling,0.0,0.00336456298828125
+36401,Tiantan,refused (gap at the window edge),,
+36596,Tiantan,gap filled inside the window,0.0,0.0029516220092773438
+36612,Tiantan,gap filled inside the window,0.0,0.00273895263671875
+36646,Tiantan,no gap filling,0.0,0.0036468505859375
+36677,Tiantan,no gap filling,0.0,0.00225830078125
+37031,Tiantan,no gap filling,0.0,0.0029449462890625
+37046,Tiantan,no gap filling,0.0,0.0024871826171875
+37319,Tiantan,gap filled inside the window,0.0,0.004486083984375
+37322,Tiantan,gap filled inside the window,0.0,0.00379180908203125
+37517,Tiantan,gap filled inside the window,0.0,0.002777099609375
+37806,Tiantan,no gap filling,0.0,0.001373291015625
+37856,Tiantan,gap filled inside the window,0.0,0.0041046142578125
+38038,Tiantan,no gap filling,0.0,0.003032684326171875
+38294,Wanliu,gap filled inside the window,0.0,0.0041351318359375
+38309,Wanliu,gap filled inside the window,0.0,0.00092315673828125
+38325,Wanliu,gap filled inside the window,0.0,0.0020952224731445312
+38579,Wanliu,gap filled inside the window,0.0,0.0005645751953125
+38731,Wanliu,gap filled inside the window,0.0,0.00118255615234375
+39276,Wanliu,no gap filling,0.0,0.0001068115234375
+39315,Wanliu,gap filled inside the window,0.0,0.00279998779296875
+39374,Wanliu,no gap filling,0.0,0.004479408264160156
+39424,Wanliu,gap filled inside the window,0.0,0.00052642822265625
+39434,Wanliu,refused (gap at the window edge),,
+39447,Wanliu,gap filled inside the window,0.0,0.00060272216796875
+39537,Wanliu,gap filled inside the window,0.0,0.0023651123046875
+40805,Wanliu,no gap filling,0.0,0.00418853759765625
+41057,Wanliu,no gap filling,0.0,0.00262451171875
+41328,Wanliu,no gap filling,0.0,0.0038909912109375
+41520,Wanliu,gap filled inside the window,0.0,0.0007572174072265625
+41645,Wanliu,gap filled inside the window,0.0,0.0038471221923828125
+41648,Wanliu,gap filled inside the window,0.0,0.0039806365966796875
+41908,Wanliu,no gap filling,0.0,0.002521514892578125
+42281,Wanshouxigong,gap filled inside the window,0.0,0.004283905029296875
+42421,Wanshouxigong,no gap filling,0.0,0.003711700439453125
+42582,Wanshouxigong,no gap filling,0.0,0.002880096435546875
+42728,Wanshouxigong,gap filled inside the window,0.0,0.00408172607421875
+43247,Wanshouxigong,no gap filling,0.0,0.001678466796875
+43257,Wanshouxigong,no gap filling,0.0,0.0024871826171875
+43336,Wanshouxigong,no gap filling,0.0,0.0048236846923828125
+44079,Wanshouxigong,gap filled inside the window,0.0,0.004431724548339844
+44259,Wanshouxigong,no gap filling,0.0,0.00145721435546875
+44282,Wanshouxigong,gap filled inside the window,0.0,0.004918098449707031
+44365,Wanshouxigong,no gap filling,0.0,0.001220703125
+44492,Wanshouxigong,gap filled inside the window,0.0,0.000732421875
+44622,Wanshouxigong,no gap filling,0.0,0.00281524658203125
+44709,Wanshouxigong,no gap filling,0.0,0.00115966796875
+44815,Wanshouxigong,no gap filling,0.0,0.00457763671875
+45268,Wanshouxigong,refused (gap at the window edge),,
+45711,Wanshouxigong,no gap filling,0.0,0.0043468475341796875
+45730,Wanshouxigong,no gap filling,0.0,0.001903533935546875
+45904,Wanshouxigong,no gap filling,0.0,0.004425048828125
+46212,Wanshouxigong,gap filled inside the window,0.0,0.0018758773803710938
