@@ -1,0 +1,78 @@
+{
+  "model_file": "final_model.keras",
+  "preprocessor_file": "preprocessor.joblib",
+  "source_run_id": "GRU-adam-lr0.001-u64-weighted_mse-s44",
+  "seed": 44,
+  "lookback": 24,
+  "horizon": 6,
+  "target": "PM2.5",
+  "stations": [
+    "Aotizhongxin",
+    "Changping",
+    "Dingling",
+    "Dongsi",
+    "Guanyuan",
+    "Gucheng",
+    "Huairou",
+    "Nongzhanguan",
+    "Shunyi",
+    "Tiantan",
+    "Wanliu",
+    "Wanshouxigong"
+  ],
+  "epa_band_edges": [
+    0.0,
+    12.0,
+    35.4,
+    55.4,
+    150.4,
+    250.4
+  ],
+  "epa_band_labels": [
+    "Good",
+    "Moderate",
+    "Sensitive groups",
+    "Unhealthy",
+    "Very unhealthy",
+    "Hazardous"
+  ],
+  "interval": {
+    "level": 0.8,
+    "percentiles": [
+      10,
+      90
+    ],
+    "min_band_windows": 200,
+    "overall": {
+      "q_low": -34.42305145263672,
+      "q_high": 37.35176696777348
+    },
+    "per_band": {
+      "Good": {
+        "q_low": -5.259286880493163,
+        "q_high": 8.367008686065676
+      },
+      "Moderate": {
+        "q_low": -12.972509384155273,
+        "q_high": 19.250568389892578
+      },
+      "Sensitive groups": {
+        "q_low": -24.96920700073242,
+        "q_high": 28.910878753662118
+      },
+      "Unhealthy": {
+        "q_low": -49.48480987548828,
+        "q_high": 42.494422912597656
+      },
+      "Very unhealthy": {
+        "q_low": -105.61618041992188,
+        "q_high": 103.73128967285157
+      },
+      "Hazardous": {
+        "q_low": -106.73428802490234,
+        "q_high": 119.54563293457032
+      }
+    },
+    "built_from": "validation errors of the final model, per predicted EPA band"
+  }
+}
