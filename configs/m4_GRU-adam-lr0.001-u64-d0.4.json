@@ -1,0 +1,23 @@
+{
+  "description": "Milestone 4 run GRU-adam-lr0.001-u64-d0.4 (dropout)",
+  "cell": "GRU",
+  "optimizer": "adam",
+  "lr": 0.001,
+  "units": 64,
+  "dropout": 0.4,
+  "batch_size": 256,
+  "loss": "mse",
+  "batchnorm": false,
+  "seed": 42,
+  "seeds_run": [
+    42
+  ],
+  "lookback": 24,
+  "horizon": 6,
+  "max_epochs": 30,
+  "patience": 5,
+  "clipnorm": 1.0,
+  "notebook": "milestone4_Tuning_Final",
+  "study": "dropout",
+  "train_command": "python -m src.train --config configs/m4_GRU-adam-lr0.001-u64-d0.4.json"
+}

@@ -1,0 +1,23 @@
+{
+  "description": "Milestone 4 run GRU-adam-lr0.0003-u64 (learning rate)",
+  "cell": "GRU",
+  "optimizer": "adam",
+  "lr": 0.0003,
+  "units": 64,
+  "dropout": 0.2,
+  "batch_size": 256,
+  "loss": "mse",
+  "batchnorm": false,
+  "seed": 42,
+  "seeds_run": [
+    42
+  ],
+  "lookback": 24,
+  "horizon": 6,
+  "max_epochs": 30,
+  "patience": 5,
+  "clipnorm": 1.0,
+  "notebook": "milestone4_Tuning_Final",
+  "study": "learning rate",
+  "train_command": "python -m src.train --config configs/m4_GRU-adam-lr0.0003-u64.json"
+}

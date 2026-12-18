@@ -1,0 +1,23 @@
+{
+  "description": "Milestone 4 run LSTM-adam-lr0.001-u54 (LSTM vs GRU)",
+  "cell": "LSTM",
+  "optimizer": "adam",
+  "lr": 0.001,
+  "units": 54,
+  "dropout": 0.2,
+  "batch_size": 256,
+  "loss": "mse",
+  "batchnorm": false,
+  "seed": 42,
+  "seeds_run": [
+    42
+  ],
+  "lookback": 24,
+  "horizon": 6,
+  "max_epochs": 30,
+  "patience": 5,
+  "clipnorm": 1.0,
+  "notebook": "milestone4_Tuning_Final",
+  "study": "LSTM vs GRU",
+  "train_command": "python -m src.train --config configs/m4_LSTM-adam-lr0.001-u54.json"
+}
