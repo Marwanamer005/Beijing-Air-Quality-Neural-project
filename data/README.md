@@ -22,6 +22,7 @@ If the download fails, get the zip from the link above by hand and extract the 1
 | Folder | What is in it | In git? |
 |---|---|---|
 | `raw/` | the 12 original station CSVs, never edited | no (`.gitignore`) |
+| `raw/five_cities/` | the 5 CSVs of UCI dataset 394 "PM2.5 Data of Five Chinese Cities" (https://archive.ics.uci.edu/dataset/394), used only by `src/transfer.py` | no |
 | `interim/` | `clean.csv`, written by `notebooks/milestone2_Cleaning_Splits.ipynb` | no (45 MB, rebuilt by the notebook) |
 
 The train / validation / test boundaries are in `configs/split.json`:
