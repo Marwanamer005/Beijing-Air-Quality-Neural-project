@@ -1,0 +1,7 @@
+,precision,recall,F1,windows
+Good,0.72,0.497,0.588,8291
+Moderate,0.518,0.579,0.547,9607
+Sensitive groups,0.268,0.31,0.288,4358
+Unhealthy,0.591,0.709,0.645,13702
+Very unhealthy,0.531,0.495,0.512,6901
+Hazardous,0.74,0.413,0.531,3364

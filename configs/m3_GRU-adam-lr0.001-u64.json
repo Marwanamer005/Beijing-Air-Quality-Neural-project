@@ -1,0 +1,24 @@
+{
+  "description": "Milestone 3 GRU and the Milestone 4 reference (seeds 43, 44 trained in notebook 4).",
+  "cell": "GRU",
+  "optimizer": "adam",
+  "lr": 0.001,
+  "units": 64,
+  "dropout": 0.2,
+  "batch_size": 256,
+  "loss": "mse",
+  "batchnorm": false,
+  "seed": 42,
+  "seeds_run": [
+    42,
+    43,
+    44
+  ],
+  "lookback": 24,
+  "horizon": 6,
+  "max_epochs": 30,
+  "patience": 5,
+  "clipnorm": 1.0,
+  "notebook": "milestone3_Sequence_Models",
+  "train_command": "python -m src.train --config configs/m3_GRU-adam-lr0.001-u64.json"
+}

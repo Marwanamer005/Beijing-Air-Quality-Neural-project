@@ -9,10 +9,10 @@ Output: PM2.5 in ug/m3 for 6 hours after the last input hour, its EPA band and a
 Use it from Python:   from predict import predict;  predict("window.csv")
 or from a terminal:   python src/predict.py --input window.csv
 
-The cleaning and encoding functions are copies of Milestone 2 (cleaning) and
-Milestone 3 (encode_features). The scalers are loaded from models/preprocessor.joblib
-and never refitted. The only change: the station one-hot is built from the saved
-feature list, so one station still gives all 12 columns.
+Cleaning and encoding are imported from src/data.py, the same functions the notebooks
+train with (no copied preprocessing). The scalers are loaded from
+models/preprocessor.joblib and never refitted. encode_features() gets the saved
+feature list, so one station still gives all 12 station columns.
 """
 import argparse
 import json
@@ -29,86 +29,16 @@ os.environ.setdefault("TF_CPP_MIN_LOG_LEVEL", "2")      # hide TensorFlow's star
 MODELS_DIR = Path(__file__).resolve().parent.parent / "models"
 CONFIG_FILE = "inference_config.json"
 
-POLLUTANTS = ["PM2.5", "PM10", "SO2", "NO2", "CO", "O3"]
-WEATHER = ["TEMP", "PRES", "DEWP", "RAIN", "WSPM"]
-SKEWED = POLLUTANTS + ["WSPM"]
-NORMAL = ["TEMP", "PRES", "DEWP", "RH", "wind_u", "wind_v"]
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))   # project root, so "src" imports work
+from src.data import (POLLUTANTS, WEATHER, WIND_ANGLE,                       # noqa: E402
+                      fix_impossible_values, fill_short_gaps, encode_features, apply_scalers)
+
 NUMERIC_COLUMNS = POLLUTANTS + WEATHER
 RAW_COLUMNS = ["year", "month", "day", "hour"] + NUMERIC_COLUMNS + ["wd", "station"]
-
-WIND_ANGLE = {d: i * 22.5 for i, d in enumerate(
-    ["N", "NNE", "NE", "ENE", "E", "ESE", "SE", "SSE", "S", "SSW", "SW", "WSW", "W", "WNW", "NW", "NNW"])}
-CNY_DAYS = pd.to_datetime([
-    "2014-01-30", "2014-01-31", "2014-02-01", "2014-02-02",
-    "2015-02-18", "2015-02-19", "2015-02-20", "2015-02-21",
-    "2016-02-07", "2016-02-08", "2016-02-09", "2016-02-10",
-    "2017-01-27", "2017-01-28", "2017-01-29", "2017-01-30",
-])
 
 
 class InputError(ValueError):
     """The raw input cannot be used. The message says what is wrong."""
-
-
-# ---------------------------------------------------------------- Milestone 2: cleaning (copied)
-def fix_impossible_values(df, pm_tolerance=10):
-    df = df.copy()
-    rules = {
-        "PM10 < PM2.5 - tolerance": (df["PM10"] < df["PM2.5"] - pm_tolerance, "PM10"),
-        "CO at cap (10000)": (df["CO"] >= 10000, "CO"),
-        "PM10 at cap (999)": (df["PM10"] >= 999, "PM10"),
-        "O3 above 500": (df["O3"] > 500, "O3"),
-    }
-    for _, (mask, column) in rules.items():
-        df.loc[mask, column] = np.nan
-    return df
-
-
-def short_gap_mask(series, max_len):
-    is_na = series.isna()
-    run_id = (~is_na).cumsum()
-    run_len = is_na.groupby(run_id).transform("sum")
-    return is_na & (run_len <= max_len)
-
-
-def fill_short_gaps(df, pollutant_limit=3, weather_limit=24, wd_limit=3, pm_tolerance=10):
-    parts = []
-    for _, g in df.groupby("station", sort=False):
-        g = g.set_index("datetime")
-        for columns, limit in ((POLLUTANTS, pollutant_limit), (WEATHER, weather_limit)):
-            for col in columns:
-                mask = short_gap_mask(g[col], limit)
-                interpolated = g[col].interpolate(method="time", limit_area="inside")
-                g.loc[mask, col] = interpolated[mask]
-        mask = short_gap_mask(g["wd"], wd_limit)
-        g.loc[mask, "wd"] = g["wd"].ffill()[mask]
-        parts.append(g.reset_index())
-    out = pd.concat(parts, ignore_index=True)
-    out.loc[out["PM10"] < out["PM2.5"] - pm_tolerance, "PM10"] = np.nan
-    return out
-
-
-# ---------------------------------------------------------------- Milestone 3: encoding (copied)
-def encode_features(df, features):
-    """Same features as Milestone 3. The station one-hot follows the saved feature list."""
-    out = df[["station", "datetime"]].copy()
-    for col in POLLUTANTS + ["TEMP", "PRES", "DEWP", "WSPM"]:
-        out[col] = df[col]
-    hour, month = df["datetime"].dt.hour, df["datetime"].dt.month
-    out["hour_sin"], out["hour_cos"] = np.sin(2 * np.pi * hour / 24), np.cos(2 * np.pi * hour / 24)
-    out["month_sin"], out["month_cos"] = np.sin(2 * np.pi * month / 12), np.cos(2 * np.pi * month / 12)
-    angle = np.deg2rad(df["wd"].map(WIND_ANGLE))
-    out["wd_sin"], out["wd_cos"] = np.sin(angle), np.cos(angle)
-    out["wind_u"], out["wind_v"] = df["WSPM"] * np.sin(angle), df["WSPM"] * np.cos(angle)
-    out["is_raining"] = (df["RAIN"] > 0).astype(float).where(df["RAIN"].notna())
-    a, b = 17.625, 243.04
-    out["RH"] = (100 * np.exp(a * df["DEWP"] / (b + df["DEWP"])) / np.exp(a * df["TEMP"] / (b + df["TEMP"]))).clip(upper=100)
-    out["cny"] = df["datetime"].dt.normalize().isin(CNY_DAYS).astype(float)
-    for col in features:                                    # fixed one-hot: all 12 columns, always
-        if col.startswith("st_"):
-            out[col] = (df["station"] == col[3:]).astype(float)
-    out["pm25_was_missing"] = df["pm25_was_missing"].astype(float)
-    return out
 
 
 # ---------------------------------------------------------------- loading
@@ -180,7 +110,7 @@ def prepare_window(raw_rows, art):
 
     # Milestone 2: flag from the RAW PM2.5, then impossible values, then short gaps
     flag = df["PM2.5"].isna()
-    fixed = fix_impossible_values(df)
+    fixed, _ = fix_impossible_values(df)
     cleaned = fill_short_gaps(fixed)
     cleaned["pm25_was_missing"] = flag.to_numpy()
     cols = POLLUTANTS + WEATHER + ["wd"]
@@ -188,9 +118,7 @@ def prepare_window(raw_rows, art):
 
     # Milestone 3: encode, then scale with the loaded scalers (never refitted)
     encoded = encode_features(cleaned, features)
-    scaled = encoded.copy()
-    scaled[SKEWED] = scalers["skewed"].transform(encoded[SKEWED])
-    scaled[NORMAL] = scalers["normal"].transform(encoded[NORMAL])
+    scaled = apply_scalers(encoded, scalers)
     X = scaled[features].to_numpy(dtype=np.float32)
 
     still_missing = scaled[features].isna()

@@ -1,0 +1,12 @@
+{
+  "description": "Milestone 2 baselines (no training loop): persistence and Ridge on lag features.",
+  "persistence": "predict PM2.5 at t+6 = PM2.5 at t",
+  "ridge": {
+    "alpha": 1000.0,
+    "lags": "24 hours of every feature",
+    "model_file": "models/baseline_ridge.joblib"
+  },
+  "lookback": 24,
+  "horizon": 6,
+  "notebook": "milestone2_Features_Baselines"
+}

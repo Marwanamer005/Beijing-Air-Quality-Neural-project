@@ -1,0 +1,25 @@
+{
+  "description": "FINAL model. Seed 44 is models/final_model.keras; test MAE is the mean of seeds 42-44.",
+  "cell": "GRU",
+  "optimizer": "adam",
+  "lr": 0.001,
+  "units": 64,
+  "dropout": 0.2,
+  "batch_size": 256,
+  "loss": "weighted_mse",
+  "batchnorm": false,
+  "seed": 44,
+  "seeds_run": [
+    42,
+    43,
+    44
+  ],
+  "lookback": 24,
+  "horizon": 6,
+  "max_epochs": 30,
+  "patience": 5,
+  "clipnorm": 1.0,
+  "notebook": "milestone4_Tuning_Final",
+  "study": "loss function",
+  "train_command": "python -m src.train --config configs/final_model.json"
+}
