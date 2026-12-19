@@ -1,6 +1,7 @@
 """Metrics, EPA confusion matrix, failure categories, and the one command that reproduces the test table.
 
-    python -m src.evaluate          # rebuilds the windows, scores every saved model on the test set
+    python -m src.evaluate                 # rebuilds the windows, scores every saved model on the test set
+    python -m src.evaluate --predictions   # also writes results/test_predictions.csv for the dashboard
 
 The test set is touched only here and in notebook 4, section 8, after the final model was chosen
 on validation.
@@ -111,14 +112,47 @@ def test_table(win, prep, models_dir=MODELS_DIR, seeds=(42, 43, 44)):
     return table
 
 
+def test_predictions(win, prep, models_dir=MODELS_DIR):
+    """Every test window with its forecast, the 80 % interval and the actual value (feeds the dashboard).
+
+    Uses the deployed model (final_model.keras, seed 44) and the interval from inference_config.json,
+    exactly as predict.py does. One row per window: station, input_end, target_time, actual,
+    pm25_now, final, gru_mse (the plain-MSE GRU, for comparison), low, high.
+    """
+    import json
+    import keras
+    from .data import get_X
+    from .models import make_weighted_mse
+    make_weighted_mse(1)
+    cfg = json.loads((Path(models_dir) / "inference_config.json").read_text())
+    w, X, ts = win["test"], get_X(win["test"]), prep["scalers"]["target"]
+    final = np.clip(predict_ugm3(keras.models.load_model(Path(models_dir) / "final_model.keras", compile=False), X, ts), 0, None)
+    gru = np.clip(predict_ugm3(keras.models.load_model(Path(models_dir) / "GRU-adam-lr0.001-u64-s42.keras",
+                                                       compile=False), X, ts), 0, None)
+    labels, per_band = cfg["epa_band_labels"], cfg["interval"]["per_band"]
+    band = np.searchsorted(np.asarray(cfg["epa_band_edges"][1:]), final, side="left")
+    q_low = np.array([per_band[l]["q_low"] for l in labels])[band]
+    q_high = np.array([per_band[l]["q_high"] for l in labels])[band]
+    t = pd.to_datetime(w["time"])
+    return pd.DataFrame({"station": w["station"], "input_end": t, "target_time": t + pd.Timedelta(hours=prep["horizon"]),
+                         "actual": w["y"], "pm25_now": w["pm25_now"], "final": final.round(1), "gru_mse": gru.round(1),
+                         "low": np.maximum(final + q_low, 0).round(1), "high": (final + q_high).round(1)})
+
+
 def main(argv=None):
     import joblib
     from .data import build_windows
     p = argparse.ArgumentParser(description="Reproduce the final test-set table from the saved models.")
     p.add_argument("--out", default=str(ROOT / "results" / "test_metrics_reproduced.csv"))
+    p.add_argument("--predictions", action="store_true",
+                   help="also write results/test_predictions.csv (every test forecast, used by the dashboard)")
     a = p.parse_args(argv)
     prep = joblib.load(MODELS_DIR / "preprocessor.joblib")
     win, _ = build_windows(prep)
+    if a.predictions:
+        out = ROOT / "results" / "test_predictions.csv"
+        test_predictions(win, prep).to_csv(out, index=False)
+        print(f"saved {out}")
     table = test_table(win, prep)
     table.round(3).to_csv(a.out)
     with pd.option_context("display.width", 140, "display.max_columns", 10):

@@ -171,6 +171,27 @@ def predict(raw_rows, models_dir=MODELS_DIR):
     return predict_many([raw_rows], models_dir)[0]
 
 
+def predict_auto(raw_rows, models_dir=MODELS_DIR):
+    """Pick the model from the CSV's columns.
+
+    All our PRSA columns and a known Beijing station -> the full model (34 inputs).
+    Otherwise (e.g. the Five Cities format, or only PM2.5 + weather) -> the light model from
+    src/transfer.py: 16 inputs, also trained only on our Beijing data. The result says which was used.
+    """
+    df = pd.read_csv(raw_rows) if isinstance(raw_rows, (str, Path)) else raw_rows
+    art = load_artifacts(models_dir)
+    lookback = art["config"]["lookback"]
+    if all(c in df.columns for c in RAW_COLUMNS) and df["station"].dropna().isin(art["config"]["stations"]).all():
+        result = predict(df.tail(lookback).reset_index(drop=True), models_dir)
+        result["model"] = "full"
+        return result
+    from src.transfer import predict_light
+    try:
+        return predict_light(df, models_dir)
+    except ValueError as err:
+        raise InputError(str(err))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="PM2.5 forecast 6 hours ahead from 24 raw hourly rows of one station.")
     parser.add_argument("--input", required=True, help="CSV file with 24 consecutive hourly rows (PRSA format)")
