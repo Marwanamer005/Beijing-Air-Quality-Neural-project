@@ -38,11 +38,17 @@ def dashboard_html(pred_mtime: float, template_mtime: float) -> str:
     return TEMPLATE.read_text(encoding="utf-8").replace("/*HAZE_DATA*/null", data)
 
 
-# The page is the dashboard: no title above it, and it fills the window under the top navigation.
+# The page is the dashboard: no title above it, and it fills the window.
+# .st-key-pagelinks holds hidden links to the other pages; the side menu inside haze.html clicks them.
 st.html("""<style>
-.block-container{padding-top:3.6rem!important;padding-bottom:0!important;padding-left:1rem!important;padding-right:1rem!important;max-width:100%!important}
-.st-key-haze iframe{height:calc(100vh - 4.4rem)!important;border-radius:22px}
+.block-container{padding-top:2.9rem!important;padding-bottom:0!important;padding-left:1rem!important;padding-right:1rem!important;max-width:100%!important}
+.st-key-haze iframe{height:calc(100vh - 3.6rem)!important;border-radius:22px}
+.st-key-pagelinks{display:none!important}
 </style>""")
+
+with st.container(key="pagelinks"):
+    st.page_link("app_pages/forecast.py", label="Try your own data")
+    st.page_link("app_pages/other_cities.py", label="Other cities")
 
 if not PRED_FILE.exists():
     st.warning("results/test_predictions.csv is missing. Create it with "

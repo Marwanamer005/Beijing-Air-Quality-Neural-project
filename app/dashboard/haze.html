@@ -13,6 +13,9 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ice);outline-of
 canvas#bg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab;touch-action:none}
 canvas#bg.drag{cursor:grabbing}
 #pins{position:absolute;inset:0;pointer-events:none}
+/* panels sit in one layer scaled to the screen (--z, set in size()): drawn for ~1536x800, bigger screens get bigger panels and text */
+.ui{position:absolute;left:0;top:0;width:calc(100% / var(--z,1));height:calc(100% / var(--z,1));transform:scale(var(--z,1));transform-origin:0 0;pointer-events:none;z-index:2}
+.ui>*:not(.hint){pointer-events:auto}
 .g{position:absolute;background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,0) 45%),rgba(13,18,26,.94);/* no backdrop blur: it cost ~33 ms a frame while the haze moves */border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),inset 0 0 0 1px rgba(255,255,255,.04),0 12px 30px rgba(0,0,0,.25)}
 /* entrance: map lights come on first (canvas), panels follow in three beats */
 .anim{opacity:0;transform:translateY(var(--dy,0px));transition:opacity .5s var(--ease) var(--d,0ms),transform .62s var(--ease) var(--d,0ms)}
@@ -29,6 +32,8 @@ canvas#bg.drag{cursor:grabbing}
 .nav button:hover{background:rgba(255,255,255,.05);color:var(--ink)}
 .nav button[aria-selected=true]{background:rgba(255,255,255,.1);color:var(--ink)}
 .nav svg{width:16px;height:16px;flex:none;stroke:currentColor;fill:none;stroke-width:1.7}
+.pages button[aria-current=page]{background:rgba(143,208,255,.13);color:var(--ice)}
+.pages button[aria-current=page]:hover{background:rgba(143,208,255,.17);color:var(--ice)}
 .nav kbd{margin-left:auto;font:inherit;font-size:11px;color:var(--dim)}
 .pane{flex:1;overflow:auto;padding:14px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.15) transparent}
 .right{position:absolute;right:2.2%;top:3%;width:31%;bottom:3%;display:flex;flex-direction:column;gap:10px;z-index:2}
@@ -104,12 +109,13 @@ svg text{font-family:Manrope,system-ui,sans-serif}
 @media(max-width:900px){
  body{overflow:auto}
  .dev{height:auto;overflow:visible;background:none;border-radius:0}
- canvas#bg{position:relative;height:58vh;min-height:360px;border-radius:18px}
- #pins{height:max(58vh,360px);bottom:auto}
+ canvas#bg{position:relative;height:clamp(360px,105vw,560px);border-radius:18px;touch-action:pan-y}
+ #pins{height:clamp(360px,105vw,560px);bottom:auto}
  .g,.right,.left{position:relative;inset:auto;left:auto;right:auto;top:auto;bottom:auto;width:auto;height:auto;margin-top:10px}
  .logo{position:relative;left:auto;top:auto;margin:8px 4px}
- .tools{position:absolute;left:auto;right:10px;top:calc(58vh - 140px)}
+ .tools{position:absolute;left:auto;right:10px;top:10px}
  .hint{display:none}.bl,.br{height:250px}.pane{max-height:none}
+ .ui{position:static;width:auto;height:auto;transform:none}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.anim{transform:none}}
 </style>
@@ -117,6 +123,7 @@ svg text{font-family:Manrope,system-ui,sans-serif}
 <div class="dev" id="dev">
 <canvas id="bg" aria-label="Map of Beijing with smog haze over 12 air-quality stations. Drag to move, scroll to zoom."></canvas>
 <div id="pins" class="anim" style="--d:650ms"></div>
+<div class="ui" id="ui">
 <div class="logo anim" style="--d:40ms"><i>◎</i><div>Haze<small>Beijing PM2.5 · 6 h ahead</small></div><button class="help" id="helpB" aria-expanded="false" aria-label="How to read this dashboard">?</button></div>
 <div class="g pop" id="pop" role="dialog" aria-label="How to read this dashboard"><b>How to read this</b>
 <ul>
@@ -128,7 +135,12 @@ svg text{font-family:Manrope,system-ui,sans-serif}
 </ul></div>
 <div class="g time anim" style="--d:120ms"><button class="ctl" id="play" aria-label="Play"></button><button class="spd" id="spd" aria-label="Playback speed">1×</button><div class="track"><canvas id="strip"></canvas><input type="range" id="tm" aria-label="Hour of the test period"></div><div class="lab" id="tlab"></div></div>
 <div class="left anim" style="--d:200ms;--dy:14px">
- <nav class="g nav" id="nav" role="tablist" aria-label="Views"></nav>
+ <nav class="g nav pages" id="pages" aria-label="Pages">
+  <button aria-current="page" data-p=""><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v13L9 17l6 2.5 6-2.5V4l-6 2.5zM9 4v13M15 6.5v13"/></svg>Dashboard</button>
+  <button data-p="forecast"><svg viewBox="0 0 24 24"><path d="M14 3H6v18h12V7zM14 3v4h4M12 17v-6M9 14l3-3 3 3"/></svg>Try your own data</button>
+  <button data-p="other_cities"><svg viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM3 12h18M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9s1.1-6.4 3.6-9z"/></svg>Other cities</button>
+ </nav>
+ <nav class="g nav" id="nav" role="tablist" aria-label="Dashboard views"></nav>
  <div class="g pane" id="pane" role="tabpanel"></div>
 </div>
 <div class="g tools anim" id="tools" style="--d:420ms">
@@ -147,10 +159,11 @@ svg text{font-family:Manrope,system-ui,sans-serif}
  </div>
  <div class="g p"><div class="h"><span>Model · test set</span><span>Tech Lead</span></div><div style="display:flex;align-items:center;gap:10px;margin-top:4px"><div style="flex:1"><b style="font-weight:600">GRU 64 · weighted MSE · seed 44</b><div class="sub">MAE 33.8 µg/m³ (3 seeds), 4.6 better than persistence</div></div><div class="av">TL</div></div>
   <div class="h" style="margin-top:9px"><span class="sub" id="covL">Inside the 80% interval, last 48 h</span><span class="sub" id="covT"></span></div><div class="seg" id="covS"></div></div>
- <div class="g p" style="flex:1;overflow:hidden;min-height:120px"><div class="h"><b>Recent alerts</b><span>last 24 h · click to jump</span></div><div id="msgs" style="margin-top:4px"></div></div>
+ <div class="g p" style="flex:1;overflow:hidden;min-height:120px"><div class="h"><b>Recent alerts</b><span>last 48 h · click to jump</span></div><div id="msgs" style="margin-top:4px"></div></div>
 </div>
-<div class="g p bl anim" style="--d:320ms;--dy:10px"><div class="h"><b>Band mix</b><span id="mixS">hover or click a band</span></div><div style="display:flex;align-items:center;gap:14px;height:calc(100% - 26px)"><svg id="ring" viewBox="0 0 120 120" style="width:44%;max-width:150px;flex:none"></svg><div id="mix" style="display:grid;gap:2px;flex:1"></div></div></div>
-<div class="g p br anim" style="--d:340ms;--dy:10px"><div class="h"><b>Last 12 hours</b><span id="barS"></span></div><svg id="bars" width="100%" style="height:calc(100% - 26px);display:block"></svg></div>
+<div class="g p bl anim" style="--d:320ms;--dy:10px"><div class="h"><b>Band mix</b><span id="mixS">hover or click a band</span></div><div style="display:flex;align-items:center;gap:14px;height:calc(100% - 26px)"><svg id="ring" viewBox="0 0 120 120" style="height:min(100%,200px);max-width:40%;aspect-ratio:1;flex:none"></svg><div id="mix" style="display:grid;gap:2px;flex:1"></div></div></div>
+<div class="g p br anim" style="--d:340ms;--dy:10px"><div class="h"><b id="barT">Last 12 hours</b><span id="barS"></span></div><svg id="bars" width="100%" style="height:calc(100% - 26px);display:block"></svg></div>
+</div>
 <div class="tip" id="tip" role="status"></div>
 </div>
 <script>window.HAZE_DATA=/*HAZE_DATA*/null;</script>
@@ -228,14 +241,15 @@ function paintBase(x,P,w,hg,k,labels){
  RINGS.forEach(([dl,dn],i)=>{x.beginPath();ringLL(dl,dn,240).forEach(([la,lo],j)=>{const[px,py]=P(la,lo);j?x.lineTo(px,py):x.moveTo(px,py)});x.closePath();x.strokeStyle=`rgba(255,200,140,${.34-i*.04})`;x.lineWidth=1;x.stroke()});
  [[[CEN[0],116.20],[CEN[0],116.62]],[[40.03,CEN[1]],[39.80,CEN[1]]]].forEach(([a,b])=>{const[p0,p1]=P(...a),[q0,q1]=P(...b);x.beginPath();x.moveTo(p0,p1);x.lineTo(q0,q1);x.strokeStyle="rgba(255,210,150,.28)";x.lineWidth=1;x.stroke()});
  const pinXY=STN.map(st=>P(...LL[st]));const nearPin=(px,py)=>pinXY.some(([a,b])=>Math.abs(a-px)<52&&Math.abs(b-py)<26);
- x.textAlign="center";x.textBaseline="middle";
+ x.textAlign="center";x.textBaseline="middle";x.lineJoin="round";x.strokeStyle="rgba(7,10,16,.82)";x.lineWidth=3.2;
+ const lbl=(t,px,py)=>{x.strokeText(t,px,py);x.fillText(t,px,py)};
  const zoomIn=k/kFit;
  BJ.forEach(d=>{if(CORE.has(d.n)&&zoomIn<1.7)return;let[px,py]=P(d.c[1],d.c[0]);if(px<0||py<0||px>w||py>hg)return;if(nearPin(px,py))py+=24;
-  x.font=`600 ${CORE.has(d.n)?10:11}px Manrope,system-ui,sans-serif`;x.letterSpacing="1.5px";x.fillStyle=d.n===hovD?"rgba(214,232,250,.9)":"rgba(176,196,220,.42)";x.fillText(d.n.toUpperCase(),px,py)});
- if(zoomIn>1.25){x.font="500 10px Manrope,system-ui,sans-serif";x.letterSpacing="0px";x.fillStyle="rgba(255,205,150,.55)";
-  RINGS.slice(0,4).forEach(([dl,dn,n])=>{const[px,py]=P(CEN[0]+dl,CEN[1]+dn*.45);x.fillText(n,px,py-7)})}
- x.font="500 11px Manrope,system-ui,sans-serif";x.letterSpacing="0px";x.textAlign="left";
- MARKS.forEach(([n,la,lo,z])=>{if(zoomIn<(z||0))return;const[px,py]=P(la,lo);if(px<0||py<0||px>w||py>hg)return;x.fillStyle="rgba(238,243,248,.75)";x.beginPath();x.arc(px,py,2.2,0,7);x.fill();x.fillStyle="rgba(214,226,240,.62)";x.fillText(n,px+6,py)})}
+  x.font=`600 ${CORE.has(d.n)?11:12}px Manrope,system-ui,sans-serif`;x.letterSpacing="1.4px";x.fillStyle=d.n===hovD?"rgba(226,239,252,.98)":"rgba(190,208,230,.72)";lbl(d.n.toUpperCase(),px,py)});
+ if(zoomIn>1.25){x.font="500 10px Manrope,system-ui,sans-serif";x.letterSpacing="0px";x.fillStyle="rgba(255,210,160,.8)";
+  RINGS.slice(0,4).forEach(([dl,dn,n])=>{const[px,py]=P(CEN[0]+dl,CEN[1]+dn*.45);lbl(n,px,py-7)})}
+ x.font="500 11.5px Manrope,system-ui,sans-serif";x.letterSpacing="0px";x.textAlign="left";
+ MARKS.forEach(([n,la,lo,z])=>{if(zoomIn<(z||0))return;const[px,py]=P(la,lo);if(px<0||py<0||px>w||py>hg)return;x.fillStyle="rgba(238,243,248,.75)";x.beginPath();x.arc(px,py,2.2,0,7);x.fill();x.fillStyle="rgba(222,232,244,.86)";lbl(n,px+6,py)})}
 
 let hovD=null,crisp=null,crispL=null,crispV=null,world=null,crispT=0;
 const WB={la:41.12,lo:115.35,la1:39.38,lo1:117.6,k:700};
@@ -246,7 +260,10 @@ function scheduleCrisp(){clearTimeout(crispT);crispT=setTimeout(buildCrisp,140)}
 
 /* ---------- smog: low-resolution layer, redrawn ~30 times a second ---------- */
 const SM=.25;let smog=null,sx=null,vign=null,lastSmog=0;
-function size(){const r=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);const first=!W;W=r.width;Ht=r.height;cv.width=W*DPR;cv.height=Ht*DPR;ctx.setTransform(DPR,0,0,DPR,0,0);
+/* phone: no scroll box inside a scroll box. The frame grows to the dashboard's full height and the page scrolls instead */
+function fitFrame(){try{const fe=frameElement;if(!fe)return;if(innerWidth<=900)fe.style.setProperty("height",Math.ceil(dev.getBoundingClientRect().height+16)+"px","important");else fe.style.removeProperty("height")}catch(_){}}
+new ResizeObserver(()=>fitFrame()).observe(dev);
+function size(){const r=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);const first=!W;W=r.width;Ht=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(Ht*DPR);ctx.setTransform(cv.width/W,0,0,cv.height/Ht,0,0);
  if(first||!userMoved)fitView();
  smog=document.createElement("canvas");smog.width=Math.max(1,W*SM|0);smog.height=Math.max(1,Ht*SM|0);sx=smog.getContext("2d");
  const[vc,vx]=mk(W,Ht);const r0=region();const vg=vx.createRadialGradient((r0.x0+r0.x1)/2,(r0.y0+r0.y1)/2,Ht*.22,(r0.x0+r0.x1)/2,(r0.y0+r0.y1)/2,W*.75);vg.addColorStop(0,"rgba(0,0,0,0)");vg.addColorStop(1,"rgba(0,0,0,.62)");vx.fillStyle=vg;vx.fillRect(0,0,W,Ht);vign=vc;
@@ -260,14 +277,18 @@ function paintSmog(t){sx.setTransform(SM,0,0,SM,0,0);sx.clearRect(0,0,W,Ht);if(!
 
 /* ---------- frame loop: only the smog moves on its own; everything else redraws when dirty ---------- */
 let t0=null;
+/* draw a pre-painted layer; when the view has not changed since it was painted, copy it 1:1 on whole pixels (no resampling blur) */
+function blit(c,v){const[la,lo]=unprojV(v,0,0);const[cx,cy]=proj(la,lo);const s=view.k/v.k;
+ if(Math.abs(s-1)<1e-6&&c.width===cv.width&&c.height===cv.height){ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(c,Math.round(cx*cv.width/W),Math.round(cy*cv.height/Ht));ctx.restore()}
+ else ctx.drawImage(c,cx,cy,W*s,Ht*s)}
 function frame(t){requestAnimationFrame(frame);if(document.hidden||!W||!world)return;if(t0==null)t0=t;
  const intro=reduce?1:(t-t0)/1300;const smogDue=haze&&t-lastSmog>50||lastSmog===0;if(!dirty&&!smogDue&&intro>1.05)return;
  if(smogDue){paintSmog(t);lastSmog=t}dirty=false;
  ctx.fillStyle="#070a10";ctx.fillRect(0,0,W,Ht);
  ctx.globalAlpha=easeOut(intro*1.6);const[wx,wy]=proj(WB.la,WB.lo);const ws=view.k/WB.k;ctx.drawImage(world,wx,wy,world.width*ws,world.height*ws);
- if(crisp){const[la,lo]=unprojV(crispV,0,0);const[cx,cy]=proj(la,lo);const s=view.k/crispV.k;ctx.globalAlpha=easeOut((intro-.18)*1.4);ctx.drawImage(crisp,cx,cy,W*s,Ht*s)}
+ if(crisp){ctx.globalAlpha=easeOut((intro-.18)*1.4);blit(crisp,crispV)}
  ctx.globalAlpha=easeOut((intro-.35)*1.5);ctx.drawImage(smog,0,0,W,Ht);ctx.globalAlpha=1;ctx.drawImage(vign,0,0,W,Ht);
- if(crispL){const[la,lo]=unprojV(crispV,0,0);const[cx,cy]=proj(la,lo);const s=view.k/crispV.k;ctx.globalAlpha=easeOut((intro-.5)*2);ctx.drawImage(crispL,cx,cy,W*s,Ht*s);ctx.globalAlpha=1}}
+ if(crispL){ctx.globalAlpha=easeOut((intro-.5)*2);blit(crispL,crispV);ctx.globalAlpha=1}}
 
 /* ---------- data helpers ---------- */
 const at=(st,x)=>S[st].ix[x];
@@ -336,7 +357,7 @@ function togglePlay(){const b=$("play");if(playing){clearInterval(playing);playi
  b.innerHTML=PAUSE;b.setAttribute("aria-label","Pause");playing=setInterval(()=>setH(h>=H.max?H.min:h+1),420/speed)}
 $("play").onclick=togglePlay;
 $("spd").onclick=e=>{speed=speed===1?3:speed===3?8:1;e.currentTarget.textContent=speed+"×";if(playing){togglePlay();togglePlay()}};
-function drawStrip(){const c=$("strip"),r=c.getBoundingClientRect();if(!r.width)return;c.width=r.width*DPR;c.height=r.height*DPR;const x=c.getContext("2d");x.scale(DPR,DPR);
+function drawStrip(){const c=$("strip"),r={width:c.clientWidth,height:c.clientHeight};if(!r.width)return;c.width=r.width*DPR;c.height=r.height*DPR;const x=c.getContext("2d");x.scale(DPR,DPR);
  const n=H.max-H.min+1,px=r.width/n;for(let i=0;i<r.width;i++){const a=H.min+Math.floor(i/px),b2=H.min+Math.floor((i+1)/px);let m=-1;for(let k=a;k<=b2;k++)if(cityF[k]!=null)m=Math.max(m,cityF[k]);if(m<0)continue;x.fillStyle=BC[band(m)];x.globalAlpha=.25+Math.min(1,m/300)*.65;x.fillRect(i,0,1.2,r.height)}}
 $("strip").parentElement.addEventListener("pointermove",e=>{if(e.target!==tm)return;const r=tm.getBoundingClientRect();const x=H.min+Math.round((e.clientX-r.left)/r.width*(H.max-H.min));showTip(`<b>${fmt(x)}</b><div class="sub">City mean forecast ${cityF[x]??"–"} µg/m³</div>`,e.clientX,e.clientY)});
 $("strip").parentElement.addEventListener("pointerleave",hideTip);
@@ -354,6 +375,10 @@ dev.addEventListener("pointerdown",e=>{if(!pop.contains(e.target)&&e.target!==he
 
 /* ---------- tabs ---------- */
 const TABS=[["Overview","M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"],["Stations","M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z"],["Forecast","M3 17l5-6 4 4 8-9"],["Alerts","M12 3a6 6 0 0 1 6 6v4l2 3H4l2-3V9a6 6 0 0 1 6-6zM10 20h4"],["Model","M4 20V10M10 20V4M16 20v-7M22 20H2"]];
+/* app pages live in Streamlit, outside this frame: click the matching hidden link there (keeps the session), else open it directly */
+$("pages").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||b.hasAttribute("aria-current"))return;const p=b.dataset.p;
+ try{const a=[...parent.document.querySelectorAll(".st-key-pagelinks a")].find(a=>new URL(a.href).pathname.replace(/\/+$/,"").endsWith("/"+p));if(a){a.click();return}}catch(_){}
+ window.open(p||"./","_blank")});
 $("nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b){tab=b.dataset.t;update()}});
 function renderNav(){$("nav").innerHTML=TABS.map(([n,p],i)=>`<button role="tab" data-t="${n}" aria-selected="${n===tab}"><svg viewBox="0 0 24 24"><path d="${p}"/></svg>${n}<kbd>${i+1}</kbd></button>`).join("")}
 const pane=$("pane");
@@ -366,7 +391,7 @@ let alertsAll=false;
 function miniChart(st){const s=S[st];const xs=[],ys=[],fs=[];for(let k=-30;k<=0;k++){const j=s.ix[h+k];xs.push(k);ys.push(j!==undefined?s.a[j]:null);fs.push(j!==undefined?s.f[j]:null)}
  const mx=Math.max(50,...ys.filter(v=>v!=null),...fs.filter(v=>v!=null));const X=k=>(k+30)/30*250,Y=v=>88-v/mx*78;
  const path=arr=>arr.map((v,k)=>v==null?"":`${k&&arr[k-1]!=null?"L":"M"}${X(xs[k]).toFixed(1)},${Y(v).toFixed(1)}`).join("");
- return`<svg viewBox="0 0 250 92" preserveAspectRatio="none" style="width:100%;height:84px;display:block;border-radius:12px;background:#121925"><defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fd0ff" stop-opacity=".32"/><stop offset="1" stop-color="#8fd0ff" stop-opacity="0"/></linearGradient></defs>
+ return`<svg viewBox="0 0 250 92" preserveAspectRatio="none" style="width:100%;height:${innerWidth<=900?84:clamp(pane.clientHeight-340,84,260)}px;display:block;border-radius:12px;background:#121925"><defs><linearGradient id="cg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#8fd0ff" stop-opacity=".32"/><stop offset="1" stop-color="#8fd0ff" stop-opacity="0"/></linearGradient></defs>
  <path d="${path(ys)}L250,92L0,92Z" fill="url(#cg)"/><path d="${path(ys)}" stroke="#8fd0ff" fill="none" stroke-width="1.6" vector-effect="non-scaling-stroke"/><path d="${path(fs)}" stroke="#eef3f8" fill="none" stroke-width="1.2" stroke-dasharray="3 3" vector-effect="non-scaling-stroke"/></svg>`}
 
 function paneOverview(){const i=at(sel,h);if(i===undefined)return`<b>${esc(sel)}</b><div class="sub">No data at this hour.</div>`;const s=S[sel],f=s.f[i],a=s.a[i],b=band(f),off=Math.abs(f-a);
@@ -383,7 +408,7 @@ function paneStations(){const rows=STN.map(st=>[st,fAt(st,h),aAt(st,h)]).sort((a
  return`<div class="h"><b>Stations</b><span>forecast · actual</span></div><div style="margin-top:6px">`+rows.map(([st,f,a])=>`<button class="row ${st===sel?"on":""}" data-s="${esc(st)}"><span class="dotc" style="background:${f==null?"#5f6b7a":BC[band(f)]}"></span><span class="t">${esc(nm(st))}</span><span class="num">${f??"–"} <span class="sub">· ${a??"–"}</span></span></button>`).join("")+`</div><div class="sub" style="margin-top:8px">Sorted by forecast at ${hh(h)}. Click to select.</div>`}
 
 let fcGeo=null;
-function paneForecast(){const s=S[sel];const n=fcRange*24;const x0=h-n+1;const w=Math.max(200,pane.clientWidth-28),hg=190;
+function paneForecast(){const s=S[sel];const n=fcRange*24;const x0=h-n+1;const w=Math.max(200,pane.clientWidth-28),hg=clamp(pane.clientHeight-250,190,460);
  const pts=[];for(let x=x0;x<=h;x++){const j=s.ix[x];pts.push(j===undefined?null:[x,s.a[j],s.f[j],s.lo[j],s.hi[j],s.p[j]])}
  const vals=pts.filter(Boolean);const mx=Math.max(60,...vals.map(p=>Math.max(p[1],p[4])))*1.05;const X=x=>(x-x0)/(n-1)*w,Y=v=>hg-18-v/mx*(hg-26);
  const line=k=>{let d="";pts.forEach((p,i)=>{if(!p)return;d+=`${i&&pts[i-1]?"L":"M"}${X(p[0]).toFixed(1)},${Y(p[k]).toFixed(1)}`});return d};
@@ -397,11 +422,11 @@ function paneForecast(){const s=S[sel];const n=fcRange*24;const x0=h-n+1;const w
  <path d="${band2}" fill="rgba(143,208,255,.13)"/><path d="${line(1)}" stroke="#8fd0ff" fill="none" stroke-width="1.6"/><path d="${line(2)}" stroke="#eef3f8" fill="none" stroke-width="1.2" stroke-dasharray="3 3"/>${ticks.join("")}<line id="fcx" x1="0" x2="0" y1="0" y2="${hg-16}" stroke="#eef3f8" stroke-opacity="0"/></svg>
  <div class="sub" style="margin-top:6px"><span style="color:var(--ice)">━</span> actual · <span style="color:var(--ink)">┅</span> forecast · shaded 80% interval · click to jump</div>
  <div class="kv" style="margin-top:10px"><span class="sub">MAE, model</span><span>${(mm/N).toFixed(1)}</span><span class="sub">MAE, persistence</span><span>${(mp/N).toFixed(1)}</span><span class="sub">Inside interval</span><span>${Math.round(ins/N*100)}%</span></div><div class="sub" style="margin-top:4px">Over the ${fcRange} days shown.</div>`}
-pane.addEventListener("pointermove",e=>{const svg=e.target.closest("#fc");if(!svg||!fcGeo)return;const r=svg.getBoundingClientRect();const i=clamp(Math.round((e.clientX-r.left)/fcGeo.w*(fcGeo.n-1)),0,fcGeo.n-1);const p=fcGeo.pts[i];const x=fcGeo.x0+i;
+pane.addEventListener("pointermove",e=>{const svg=e.target.closest("#fc");if(!svg||!fcGeo)return;const r=svg.getBoundingClientRect();const i=clamp(Math.round((e.clientX-r.left)/r.width*(fcGeo.n-1)),0,fcGeo.n-1);const p=fcGeo.pts[i];const x=fcGeo.x0+i;
  const l=svg.querySelector("#fcx");l.setAttribute("x1",i/(fcGeo.n-1)*fcGeo.w);l.setAttribute("x2",i/(fcGeo.n-1)*fcGeo.w);l.setAttribute("stroke-opacity",.4);
  showTip(p?`<b>${fmt(x)}</b><div class="kv"><span class="sub">Actual</span><span>${p[1]}</span><span class="sub">Forecast</span><span>${p[2]}</span><span class="sub">Interval</span><span>${p[3]}–${p[4]}</span></div>`:`<b>${fmt(x)}</b><div class="sub">no data</div>`,e.clientX,e.clientY)});
 pane.addEventListener("pointerleave",()=>{hideTip();const l=pane.querySelector("#fcx");if(l)l.setAttribute("stroke-opacity",0)});
-pane.addEventListener("pointerdown",e=>{const svg=e.target.closest("#fc");if(!svg||!fcGeo)return;const r=svg.getBoundingClientRect();setH(fcGeo.x0+clamp(Math.round((e.clientX-r.left)/fcGeo.w*(fcGeo.n-1)),0,fcGeo.n-1))});
+pane.addEventListener("pointerdown",e=>{const svg=e.target.closest("#fc");if(!svg||!fcGeo)return;const r=svg.getBoundingClientRect();setH(fcGeo.x0+clamp(Math.round((e.clientX-r.left)/r.width*(fcGeo.n-1)),0,fcGeo.n-1))});
 
 function paneAlerts(){const list=ALERTS.filter(a=>(alertsAll||a.st===sel)&&a.x<=h).slice(-40).reverse();
  const all=ALERTS.filter(a=>alertsAll||a.st===sel),hit=all.filter(a=>a.ok).length;
@@ -438,17 +463,18 @@ function update(){if(!STN.length)return;
  const s=S[sel];let ins=0,tot=0;for(let k=-47;k<=0;k++){const j=s.ix[h+k];if(j===undefined)continue;tot++;if(s.a[j]>=s.lo[j]&&s.a[j]<=s.hi[j])ins++}
  const pc=tot?ins/tot:0;$("covL").textContent=`Inside the 80% interval, ${nm(sel)}, last 48 h`;$("covT").textContent=tot?Math.round(pc*100)+"%":"–";
  $("covS").innerHTML=[0,1,2,3].map(i=>`<div><i style="width:${clamp(pc*4-i,0,1)*100}%"></i></div>`).join("");
- const ev=ALERTS.filter(a=>a.x<=h&&a.x>h-24).slice(-3).reverse();
- $("msgs").innerHTML=ev.length?ev.map(a=>`<button class="row" data-s="${esc(a.st)}" data-h="${a.x}"><div class="av" style="background:${BC[band(a.v)]}2b;color:${BC[band(a.v)]}">${esc(nm(a.st).slice(0,2).toUpperCase())}</div><div style="min-width:0"><div class="t">${esc(a.st)}</div><div class="sub">Forecast up to ${BANDS[band(a.v)]}, ${a.v} µg/m³</div></div><div class="tm">${hh(a.x)}</div></button>`).join(""):`<div class="sub" style="padding:10px 0">No band rises in the last 24 hours.</div>`;
+ const mb=$("msgs"),fit=Math.max(2,Math.floor((mb.parentElement.clientHeight-mb.offsetTop-6)/47));const ev=ALERTS.filter(a=>a.x<=h&&a.x>h-48).slice(-fit).reverse();
+ $("msgs").innerHTML=ev.length?ev.map(a=>`<button class="row" data-s="${esc(a.st)}" data-h="${a.x}"><div class="av" style="background:${BC[band(a.v)]}2b;color:${BC[band(a.v)]}">${esc(nm(a.st).slice(0,2).toUpperCase())}</div><div style="min-width:0"><div class="t">${esc(a.st)}</div><div class="sub">Forecast up to ${BANDS[band(a.v)]}, ${a.v} µg/m³</div></div><div class="tm">${hh(a.x)}</div></button>`).join(""):`<div class="sub" style="padding:10px 0">No band rises in the last 48 hours.</div>`;
  // band mix
  const cnts=[0,0,0,0,0,0];ok.forEach(v=>cnts[band(v)]++);let acc=0;const tt=ok.length||1;const segs=[];
  cnts.forEach((c,i)=>{if(!c)return;const a0=-Math.PI/2+acc/tt*Math.PI*2+.05,a1=-Math.PI/2+(acc+c)/tt*Math.PI*2-.05;acc+=c;const r=48;const on=(bandHover??bandF)==null||(bandHover??bandF)===i;
   segs.push(`<path class="hov" data-b="${i}" d="M${60+r*Math.cos(a0)},${60+r*Math.sin(a0)}A${r},${r} 0 ${a1-a0>Math.PI?1:0} 1 ${60+r*Math.cos(a1)},${60+r*Math.sin(a1)}" stroke="${BC[i]}" stroke-width="${on?12:9}" stroke-opacity="${on?1:.3}" fill="none" stroke-linecap="round"/>`)});
  $("ring").innerHTML=`<circle cx="60" cy="60" r="48" stroke="rgba(255,255,255,.06)" stroke-width="10" fill="none"/>${segs.join("")}<text x="60" y="62" text-anchor="middle" fill="#eef3f8" font-size="20" font-weight="500">${ok.length}</text><text x="60" y="76" text-anchor="middle" fill="#93a0b0" font-size="7.5" letter-spacing=".6">STATIONS</text>`;
- $("mix").innerHTML=cnts.map((c,i)=>c?`<button class="row" data-b="${i}" style="padding:4px 8px" aria-pressed="${bandF===i}"><span class="dotc" style="background:${BC[i]}"></span><span class="sub" style="color:${bandF===i?"var(--ink)":""}">${BANDS[i]}</span><span class="num" style="font-size:15px;font-weight:500">${Math.round(c/tt*100)}%</span></button>`:"").join("");
+ const mixRoom=$("mix").parentElement.clientHeight/(cnts.filter(Boolean).length||1)>=50;
+ $("mix").innerHTML=cnts.map((c,i)=>c?`<button class="row" data-b="${i}" style="padding:4px 8px;flex-wrap:wrap;row-gap:1px" aria-pressed="${bandF===i}"><span class="dotc" style="background:${BC[i]}"></span><span class="sub" style="color:${bandF===i?"var(--ink)":""}">${BANDS[i]}</span><span class="num" style="font-size:15px;font-weight:500">${Math.round(c/tt*100)}%</span>${mixRoom?`<span class="sub" style="flex-basis:100%;padding-left:18px;font-size:11.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${STN.filter((st,k)=>fs[k]!=null&&band(fs[k])===i).map(nm).join(" · ")}</span>`:""}</button>`:"").join("");
  $("mixS").textContent=bandF!=null?BANDS[bandF]+" only · click again to clear":"hover or click a band";
  // last 12 hours: forecast bars, actual as a dot
- const bars=[];for(let k=-11;k<=0;k++)bars.push([h+k,fAt(sel,h+k),aAt(sel,h+k)]);$("barS").textContent=nm(sel)+" · bar forecast · dot actual";
+ const span=($("bars").clientWidth||300)/24>=30?24:12;$("barT").textContent=`Last ${span} hours`;const bars=[];for(let k=1-span;k<=0;k++)bars.push([h+k,fAt(sel,h+k),aAt(sel,h+k)]);$("barS").textContent=nm(sel)+" · bar forecast · dot actual";
  const bs=$("bars"),bw=bs.clientWidth||300,bh=bs.clientHeight||160;const bmx=Math.max(60,...bars.map(b=>Math.max(b[1]||0,b[2]||0)))*1.08;const n=bars.length,cw=bw/n,pw=Math.min(16,cw*.5),th=bh-20;
  bs.innerHTML=bars.map(([x,v,a],i)=>{const bx=i*cw+cw/2-pw/2,vh=v==null?0:Math.max(pw,v/bmx*th);const last=i===n-1;
   return`<g class="hov" data-h="${x}"><rect x="${i*cw}" y="0" width="${cw}" height="${bh}" fill="transparent"/><rect x="${bx}" y="0" width="${pw}" height="${th}" rx="${pw/2}" fill="rgba(255,255,255,.05)"/><rect x="${bx}" y="${th-vh}" width="${pw}" height="${vh}" rx="${pw/2}" fill="${last?"url(#bgr)":v==null?"none":BC[band(v)]}" fill-opacity="${last?1:.72}"/>${a==null?"":`<circle cx="${bx+pw/2}" cy="${th-Math.min(th,a/bmx*th)}" r="3.2" fill="#eef3f8" stroke="#0b0f15" stroke-width="1.5"/>`}<text x="${bx+pw/2}" y="${bh-5}" text-anchor="middle" fill="${last?"#eef3f8":"#93a0b0"}" font-size="10">${hh(x).slice(0,2)}</text></g>`}).join("")+
